@@ -68,4 +68,30 @@ public class ProdutosDAO {
         }
         return listagem;
     }
+
+    // Atualiza o status do produto para "Vendido".
+    // Retorna true se encontrou e atualizou o produto, false se não encontrou ou deu erro.
+    public boolean venderProduto(int id){
+        conn = new conectaDAO().connectDB();
+        if (conn == null) {
+            return false;
+        }
+        String sql = "UPDATE produtos SET status = ? WHERE id = ?";
+        try {
+            prep = conn.prepareStatement(sql);
+            prep.setString(1, "Vendido");
+            prep.setInt(2, id);
+            int linhasAlteradas = prep.executeUpdate();
+            return linhasAlteradas > 0;
+        } catch (SQLException erro) {
+            System.out.println("Erro ao vender produto: " + erro.getMessage());
+            return false;
+        } finally {
+            try {
+                conn.close();
+            } catch (SQLException erro) {
+                System.out.println("Erro ao fechar conexão: " + erro.getMessage());
+            }
+        }
+    }
 }
